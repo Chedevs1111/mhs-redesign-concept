@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MHS — Refined logo</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#0d4e80;--deep:#061f36;--accent:#3f95d6;--ink:#121212;--muted:#5d6b78;--line:#dfe6ec}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Figtree,Arial,sans-serif;color:var(--ink);background:#eef2f6;padding:48px}
+  h1{font-family:"Source Serif 4",serif;font-size:40px;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:36px;max-width:760px;line-height:1.55}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .tile{background:#fff;border-radius:16px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;border:1px solid var(--line)}
+  .tile.wide{grid-column:span 2}
+  .tile.blue{grid-column:span 1}
+  .tile.dark{background:var(--deep);border:0}
+  .tile.blue{background:var(--blue);border:0}
+  .tile .art{flex:1;display:grid;place-items:center}
+  .cap{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .dark .cap,.blue .cap{color:#9fb6c9}
+  .sw{display:flex;gap:10px;margin-top:6px}
+  .sw div{flex:1;height:70px;border-radius:10px;padding:8px;font-size:11px;font-weight:700;display:flex;align-items:flex-end}
+  .notes{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .notes div{background:#fff;border-radius:14px;padding:20px;border:1px solid var(--line);font-size:14px;line-height:1.55;color:#34414d}
+  .notes b{display:block;color:var(--ink);margin-bottom:6px;font-size:15px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Icon: the original two-part diagonal pill, rebuilt on a strict 45° grid with
+         equal radii, an upright white cross, and navy in place of flat black. -->
+    <symbol id="mhs-icon" viewBox="0 0 64 64">
+      <clipPath id="mhs-icon-l"><rect x="0" y="0" width="39.6" height="64"/></clipPath>
+      <clipPath id="mhs-icon-r"><rect x="41.8" y="0" width="30" height="64"/></clipPath>
+      <g transform="rotate(-45 32 32)">
+        <rect x="3" y="20" width="58" height="24" rx="12" fill="#0d4e80" clip-path="url(#mhs-icon-l)"/>
+        <rect x="3" y="20" width="58" height="24" rx="12" fill="#061f36" fill-opacity="1" clip-path="url(#mhs-icon-r)"/>
+      </g>
+      <path d="M22.1 31.4h5v5.5h5.5v5h-5.5v5.5h-5v-5.5h-5.5v-5h5.5z" fill="#fff"/>
+    </symbol>
+    <symbol id="mhs-icon-rev" viewBox="0 0 64 64">
+      <clipPath id="mhs-icon-rev-l"><rect x="0" y="0" width="39.6" height="64"/></clipPath>
+      <clipPath id="mhs-icon-rev-r"><rect x="41.8" y="0" width="30" height="64"/></clipPath>
+      <g transform="rotate(-45 32 32)">
+        <rect x="3" y="20" width="58" height="24" rx="12" fill="#3f95d6" clip-path="url(#mhs-icon-rev-l)"/>
+        <rect x="3" y="20" width="58" height="24" rx="12" fill="#ffffff" fill-opacity="0.9" clip-path="url(#mhs-icon-rev-r)"/>
+      </g>
+      <path d="M22.1 31.4h5v5.5h5.5v5h-5.5v5.5h-5v-5.5h-5.5v-5h5.5z" fill="#061f36"/>
+    </symbol>
+  <symbol id="mhs-icon-white" viewBox="0 0 64 64">
+      <clipPath id="mhs-icon-white-l"><rect x="0" y="0" width="39.6" height="64"/></clipPath>
+      <clipPath id="mhs-icon-white-r"><rect x="41.8" y="0" width="30" height="64"/></clipPath>
+      <g transform="rotate(-45 32 32)">
+        <rect x="3" y="20" width="58" height="24" rx="12" fill="#ffffff" clip-path="url(#mhs-icon-white-l)"/>
+        <rect x="3" y="20" width="58" height="24" rx="12" fill="#ffffff" fill-opacity="0.55" clip-path="url(#mhs-icon-white-r)"/>
+      </g>
+      <path d="M22.1 31.4h5v5.5h5.5v5h-5.5v5.5h-5v-5.5h-5.5v-5h5.5z" fill="#0d4e80"/>
+    </symbol>
+  </defs>
+</svg>
+
+<h1>MHS logo — refined</h1>
+<p class="sub">The same idea as the current logo (a two-part diagonal pill carrying a medical cross, beside a serif “MHS”), redrawn so it holds up at every size: a strict 45° angle, equal corner radii, an upright cross that reads at favicon size, logo blue with a deep navy second segment instead of flat black, and the descriptor set in the website’s sans-serif and matched to the wordmark’s width.</p>
+
+<div class="grid">
+  <div class="tile wide">
+    <div class="cap">Primary · horizontal</div>
+    <div class="art">
+      <svg width="520" height="150" viewBox="0 0 352 100" role="img" aria-label="MHS Managed Healthcare Systems">
+        <use href="#mhs-icon" x="0" y="10" width="80" height="80"/>
+        <text x="92" y="66" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="62" fill="#0d4e80" letter-spacing="-1">MHS</text>
+        <text x="94" y="86" font-family="Figtree, Arial, sans-serif" font-weight="700" font-size="9.4" fill="#121212" letter-spacing="3.1">MANAGED HEALTHCARE SYSTEMS</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="tile">
+    <div class="cap">Icon · app &amp; favicon</div>
+    <div class="art" style="display:flex;gap:26px;align-items:center;justify-content:center">
+      <svg width="120" height="120"><use href="#mhs-icon"/></svg>
+      <div style="width:64px;height:64px;border-radius:16px;background:#fff;box-shadow:0 4px 16px rgba(8,47,80,.18);display:grid;place-items:center"><svg width="52" height="52"><use href="#mhs-icon"/></svg></div>
+      <svg width="24" height="24"><use href="#mhs-icon"/></svg>
+    </div>
+  </div>
+
+  <div class="tile dark wide">
+    <div class="cap">Reversed · on navy</div>
+    <div class="art">
+      <svg width="520" height="150" viewBox="0 0 352 100">
+        <use href="#mhs-icon-rev" x="0" y="10" width="80" height="80"/>
+        <text x="92" y="66" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="62" fill="#fff" letter-spacing="-1">MHS</text>
+        <text x="94" y="86" font-family="Figtree, Arial, sans-serif" font-weight="700" font-size="9.4" fill="#9fc3e3" letter-spacing="3.1">MANAGED HEALTHCARE SYSTEMS</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="tile">
+    <div class="cap">Stacked</div>
+    <div class="art">
+      <svg width="260" height="190" viewBox="0 0 220 156">
+        <use href="#mhs-icon" x="78" y="0" width="64" height="64"/>
+        <text x="110" y="124" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="54" fill="#0d4e80" letter-spacing="-1">MHS</text>
+        <text x="110" y="146" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="700" font-size="8.2" fill="#121212" letter-spacing="2.4">MANAGED HEALTHCARE SYSTEMS</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="tile blue">
+    <div class="cap">One-colour · white</div>
+    <div class="art">
+      <svg width="300" height="90" viewBox="0 0 352 100">
+        <g transform="translate(0 10) scale(1.25)">
+          <g transform="rotate(-45 32 32)" fill="#fff"><rect x="3" y="20" width="33" height="24" rx="12"/><rect x="39" y="20" width="22" height="24" rx="12" fill-opacity=".55"/></g>
+          <path d="M20.7 32.8h5v5.6h5.6v5h-5.6v5.6h-5v-5.6h-5.6v-5h5.6z" fill="#0d4e80"/>
+        </g>
+        <text x="92" y="66" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="62" fill="#fff" letter-spacing="-1">MHS</text>
+        <text x="94" y="86" font-family="Figtree, Arial, sans-serif" font-weight="700" font-size="9.4" fill="#fff" letter-spacing="3.1">MANAGED HEALTHCARE SYSTEMS</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="tile">
+    <div class="cap">Colours</div>
+    <div class="sw">
+      <div style="background:#0d4e80;color:#fff">Logo Blue<br>#0D4E80</div>
+      <div style="background:#061f36;color:#fff">Deep Navy<br>#061F36</div>
+      <div style="background:#3f95d6;color:#fff">Sky<br>#3F95D6</div>
+      <div style="background:#eaf2f9;color:#0d4e80">Mist<br>#EAF2F9</div>
+    </div>
+    <div class="cap" style="margin-top:16px">Type</div>
+    <div style="font-family:'Source Serif 4',serif;font-weight:700;font-size:24px;margin-top:6px">Source Serif 4 <span style="font-family:Figtree;font-weight:600;font-size:18px;color:#5d6b78">+ Figtree</span></div>
+  </div>
+</div>
+
+<div class="notes">
+  <div><b>What changed</b>Same concept and colours MHS already owns, so existing recognition is kept. The geometry is rebuilt on a 45° grid, the cross is upright and larger, and the black segment becomes deep navy so the mark feels calmer and more clinical.</div>
+  <div><b>Why</b>The current mark has uneven curves and a small, tilted cross that blurs below 32 px. The new icon works as a favicon, app icon and social avatar, and the reversed version works on the dark website hero and profile cover.</div>
+  <div><b>Before going live</b>This is a proposal for MHS to approve. Once approved, a designer should convert the text to outlines and supply final SVG, PNG and PDF files so the logo never depends on installed fonts.</div>
+</div>
+</body>
+</html>

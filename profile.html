@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MHS — Corporate Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #061f36;
+    --navy-2: #0d4e80;
+    --ink: #121212;
+    --serif: "Source Serif 4", Georgia, serif;
+    --teal: #0d4e80;
+    --teal-2: #3f95d6;
+    --mint: #eaf2f9;
+    --sand: #f5f8fb;
+    --text: #26323d;
+    --muted: #5d6b78;
+    --line: #dfe6ec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #c9d2d8; }
+  body { font-family: "Figtree", "Helvetica Neue", Arial, sans-serif; color: var(--text); font-size: 10pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; margin: 0 auto 10mm; background: #fff; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media print { html, body { background: #fff; } .page { margin: 0; } }
+
+  .inner { padding: 20mm 18mm 24mm; height: 100%; display: flex; flex-direction: column; }
+  .eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); }
+  h1 { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 30pt; line-height: 1.05; letter-spacing: -.01em; margin: 3mm 0 5mm; }
+  h2 { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 13pt; margin-bottom: 2mm; }
+  h3 { font-family: var(--serif); font-weight: 600; color: var(--ink); font-size: 10.5pt; margin-bottom: 1.5mm; }
+  p { color: var(--text); }
+  .lead { font-size: 12pt; font-weight: 400; color: var(--muted); line-height: 1.55; max-width: 160mm; }
+  .muted { color: var(--muted); }
+
+  .runhead { position: absolute; top: 9mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .runfoot { position: absolute; bottom: 9mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.5pt; color: var(--muted); border-top: 0.3mm solid var(--line); padding-top: 3mm; }
+  .runfoot b { color: var(--teal); font-weight: 800; font-size: 9pt; }
+
+  .logo-w { height: 15mm; width: auto; filter: brightness(0) invert(1); display: block; }
+
+  /* ---------- COVER ---------- */
+  .cover { background: var(--navy); color: #fff; }
+  .cover .bg { position: absolute; inset: 0; }
+  .cover .content { position: relative; height: 100%; padding: 22mm 20mm; display: flex; flex-direction: column; }
+  .cover .brand { display: flex; align-items: center; gap: 4mm; }
+  .cover .brand .name { font-weight: 900; font-size: 15pt; letter-spacing: .04em; }
+  .cover .brand .sub { font-size: 7.5pt; letter-spacing: .22em; text-transform: uppercase; color: #9fb6c9; }
+  .cover .title { margin-top: auto; }
+  .cover .tag { display: inline-block; font-size: 8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #fff; background: var(--teal); padding: 1.6mm 3.5mm; border-radius: 1mm; }
+  .cover h1 { color: #fff; font-size: 42pt; margin: 6mm 0 6mm; }
+  .cover h1 span { color: var(--teal-2); }
+  .cover .tagline { font-size: 15pt; font-weight: 300; color: #d6e6ea; line-height: 1.45; max-width: 120mm; }
+  .cover .meta { margin-top: 22mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; border-top: 0.3mm solid rgba(255,255,255,.2); padding-top: 6mm; }
+  .cover .meta div { font-size: 8pt; color: #b9cfd6; }
+  .cover .meta b { display: block; color: #fff; font-size: 10.5pt; font-weight: 700; margin-bottom: .5mm; }
+
+  /* ---------- AT A GLANCE ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 7mm 0 8mm; }
+  .stat { background: var(--mint); border-radius: 2.5mm; padding: 5mm 4mm; border-top: 1.2mm solid var(--teal); }
+  .stat .n { font-family: var(--serif); font-size: 22pt; font-weight: 700; color: var(--teal); line-height: 1; }
+  .stat .l { font-size: 8pt; color: var(--muted); margin-top: 2mm; line-height: 1.35; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .card { border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 5mm; }
+  .card.fill { background: var(--navy); border: none; color: #fff; }
+  .card.fill h2, .card.fill h3 { color: #fff; }
+  .card.fill p { color: #d6e6ea; }
+  .clients { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 3mm; }
+  .client { background: var(--sand); border: 0.3mm solid var(--line); border-radius: 2mm; padding: 4mm 3mm; text-align: center; font-size: 8.5pt; font-weight: 700; color: var(--ink); }
+  .client svg { width: 8mm; height: 8mm; display: block; margin: 0 auto 2mm; }
+  .deploy { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4mm; align-items: stretch; margin-top: 3mm; }
+  .deploy .opt { background: var(--mint); border-radius: 2.5mm; padding: 5mm; }
+  .deploy .opt .k { font-size: 7.5pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+  .deploy .or { align-self: center; font-weight: 900; color: var(--teal); font-size: 9pt; }
+  .section { margin-top: 7mm; }
+
+  /* ---------- SOLUTIONS ---------- */
+  .solutions { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; margin-top: 6mm; }
+  .sol { border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 5mm; display: flex; flex-direction: column; }
+  .sol .ic { width: 11mm; height: 11mm; border-radius: 2.5mm; background: var(--mint); display: grid; place-items: center; margin-bottom: 3mm; }
+  .sol .ic svg { width: 6.5mm; height: 6.5mm; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sol .code { font-size: 7.5pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+  .sol p { font-size: 9pt; color: var(--muted); margin-bottom: 2.5mm; }
+  .sol ul { list-style: none; margin-top: auto; border-top: 0.3mm dashed var(--line); padding-top: 2.5mm; }
+  .sol li { font-size: 8.5pt; padding-left: 4mm; position: relative; margin-bottom: .8mm; }
+  .sol li::before { content: ""; position: absolute; left: 0; top: 2.2mm; width: 2.4mm; height: 1mm; border-radius: 1mm; background: var(--teal); transform: rotate(-45deg); }
+  .sol.wide { grid-column: span 2; background: var(--navy); border: none; }
+  .sol.wide h3 { color: #fff; }
+  .sol.wide p { color: #bdd0e0; }
+  .sol.wide .ic { background: rgba(255,255,255,.1); }
+  .sol.wide .ic svg { stroke: var(--teal-2); }
+  .sol.wide .code { color: var(--teal-2); }
+  .sol.wide ul { border-top-color: rgba(255,255,255,.2); display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; }
+  .sol.wide li { color: #fff; }
+  .sol.wide li::before { background: var(--teal-2); }
+
+  /* ---------- HOW WE WORK ---------- */
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 5mm; }
+  .pr { padding: 4.5mm; border-radius: 2.5mm; background: var(--sand); }
+  .pr .num { font-family: var(--serif); font-size: 18pt; font-weight: 700; color: var(--teal); line-height: 1; margin-bottom: 2mm; }
+  .pr p { font-size: 8.8pt; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 2.5mm; margin-top: 3mm; }
+  .chip { border: 0.4mm solid var(--teal); color: var(--teal); border-radius: 10mm; padding: 1.3mm 3.2mm; font-size: 8pt; font-weight: 700; }
+  .outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; margin-top: 3mm; }
+  .oc { display: flex; gap: 3mm; align-items: flex-start; font-size: 9pt; }
+  .oc .tick { flex: none; width: 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--teal); display: grid; place-items: center; }
+  .oc .tick svg { width: 3.2mm; height: 3.2mm; stroke: #fff; stroke-width: 3; fill: none; }
+  .bbbee { display: grid; grid-template-columns: 34mm 1fr; gap: 6mm; align-items: center; background: var(--navy); border-radius: 3mm; padding: 6mm; color: #fff; margin-top: auto; }
+  .badge { width: 34mm; height: 34mm; border-radius: 50%; border: 1mm solid var(--teal-2); display: grid; place-items: center; text-align: center; }
+  .badge .lv { font-size: 8pt; letter-spacing: .2em; color: #9fb6c9; text-transform: uppercase; }
+  .badge .big { font-family: var(--serif); font-size: 26pt; font-weight: 700; line-height: 1; color: #fff; }
+  .badge .bb { font-size: 8pt; font-weight: 700; letter-spacing: .14em; color: var(--teal-2); }
+  .bbbee h2 { color: #fff; }
+  .bbbee p { color: #d0e1e6; font-size: 9.2pt; }
+
+  /* ---------- LEADERSHIP ---------- */
+  .leaders { display: flex; flex-direction: column; gap: 5mm; margin-top: 6mm; }
+  .leader { display: grid; grid-template-columns: 30mm 1fr; gap: 6mm; padding-bottom: 5mm; border-bottom: 0.3mm solid var(--line); }
+  .leader:last-child { border-bottom: none; }
+  .avatar { width: 30mm; height: 36mm; border-radius: 2.5mm; background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%); display: grid; place-items: center; color: #fff; font-family: var(--serif); font-size: 21pt; font-weight: 700; overflow: hidden; letter-spacing: .04em; position: relative; }
+  .avatar::before { content: ""; position: absolute; width: 150%; height: 30%; background: rgba(255,255,255,.07); transform: rotate(-45deg); }
+  .avatar small { position: absolute; bottom: 2mm; font-size: 6pt; font-weight: 400; letter-spacing: .12em; opacity: .7; text-transform: uppercase; }
+  .role { font-size: 7.5pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin-bottom: 1mm; }
+  .leader h2 { font-size: 15pt; margin-bottom: 2mm; }
+  .leader p { font-size: 9pt; color: var(--muted); }
+  .creds { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 0 0 2.5mm; }
+  .cred { background: var(--mint); color: #082f50; font-size: 7.5pt; font-weight: 700; border-radius: 1mm; padding: .8mm 2.2mm; }
+
+  /* ---------- BACK COVER ---------- */
+  .back { background: var(--navy); color: #fff; }
+  .back .content { position: relative; height: 100%; padding: 24mm 20mm 20mm; display: flex; flex-direction: column; }
+  .back h1 { color: #fff; font-size: 36pt; }
+  .back .lead { color: #d0e1e6; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 10mm; }
+  .ci { background: rgba(255,255,255,.06); border: 0.3mm solid rgba(255,255,255,.14); border-radius: 2.5mm; padding: 5mm; }
+  .ci .k { font-size: 7.5pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 1.5mm; }
+  .ci .v { font-size: 11pt; font-weight: 700; color: #fff; line-height: 1.4; }
+  .ci .v span { display: block; font-size: 8.5pt; font-weight: 400; color: #b9cfd6; }
+  .esd { margin-top: 8mm; background: var(--teal); border-radius: 3mm; padding: 7mm; display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; }
+  .esd h2 { color: #fff; font-size: 15pt; }
+  .esd p { color: #d6e5f1; font-size: 9.5pt; }
+  .esd .cta { background: #fff; color: var(--teal); font-weight: 700; border-radius: 10mm; font-size: 9pt; padding: 3mm 5mm; border-radius: 1.5mm; white-space: nowrap; }
+  .back .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-size: 8pt; color: #9fb7c0; border-top: 0.3mm solid rgba(255,255,255,.2); padding-top: 5mm; }
+  .back .foot .brand { display: flex; align-items: center; gap: 3mm; color: #fff; font-weight: 900; font-size: 12pt; }
+
+  /* photography + refined logo */
+  .logo-svg { height: 17mm; width: auto; display: block; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cover .photo { object-position: 60% 30%; }
+  .cover .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,31,54,.55) 0%, rgba(6,31,54,.35) 30%, rgba(6,31,54,.92) 62%, #061f36 100%), linear-gradient(90deg, rgba(6,31,54,.6), transparent 70%); }
+  .back .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,31,54,.9) 0%, rgba(6,31,54,.96) 55%, #061f36 100%); }
+  .client.ph { position: relative; overflow: hidden; height: 30mm; padding: 0; border: 0; display: flex; align-items: flex-end; color: #fff; text-align: left; }
+  .client.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .client.ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,31,54,.92) 15%, rgba(6,31,54,0) 70%); }
+  .client.ph span { position: relative; z-index: 1; padding: 3mm; font-size: 8.5pt; }
+  .sol .shot { height: 14mm; margin: -5mm -5mm 4mm; border-radius: 2mm 2mm 0 0; overflow: hidden; }
+  .sol .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .band { position: relative; border-radius: 3mm; overflow: hidden; margin-top: 7mm; }
+  .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .band .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 4mm 5mm; background: linear-gradient(0deg, rgba(6,31,54,.9), rgba(6,31,54,0)); color: #fff; font-size: 9pt; font-weight: 600; }
+  .credit { font-size: 6.5pt; color: #7f97ad; margin-top: 2mm; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="iL"><rect width="39.6" height="64"/></clipPath><clipPath id="iR"><rect x="41.8" width="30" height="64"/></clipPath>
+<symbol id="mhs-icon" viewBox="0 0 64 64"><g transform="rotate(-45 32 32)"><rect x="3" y="20" width="58" height="24" rx="12" fill="#3f95d6" clip-path="url(#iL)"/><rect x="3" y="20" width="58" height="24" rx="12" fill="#ffffff" fill-opacity=".9" clip-path="url(#iR)"/></g><path d="M22.1 31.4h5v5.5h5.5v5h-5.5v5.5h-5v-5.5h-5.5v-5h5.5z" fill="#061f36"/></symbol></defs></svg>
+
+
+<!-- ============ PAGE 1 · COVER ============ -->
+<section class="page cover">
+  <img class="photo" src="media/team.jpg" alt="">
+  <div class="shade"></div>
+  <svg class="bg" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#0d4e80" stop-opacity=".95"/><stop offset="1" stop-color="#0d4e80" stop-opacity="0"/></linearGradient></defs>
+    <rect x="120" y="70" width="150" height="26" rx="13" fill="#0d4e80" fill-opacity=".45" transform="rotate(-45 195 83)"/>
+    <rect x="150" y="128" width="90" height="12" rx="6" fill="none" stroke="#3f95d6" stroke-opacity=".35" stroke-width=".5" transform="rotate(-45 195 134)"/>
+  </svg>
+  <div class="content">
+    <div class="brand"><svg class="logo-svg" viewBox="0 0 352 100" role="img" aria-label="MHS Managed Healthcare Systems"><use href="#mhs-icon" x="0" y="10" width="80" height="80"/><text x="92" y="66" font-family="'Source Serif 4',Georgia,serif" font-weight="700" font-size="62" fill="#fff" letter-spacing="-1">MHS</text><text x="94" y="86" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="9.4" fill="#9fc3e3" letter-spacing="3.1">MANAGED HEALTHCARE SYSTEMS</text></svg></div>
+    <div class="title">
+      <span class="tag">Corporate Profile</span>
+      <h1>Intelligent<br>managed care.<br><span>Responsible<br>healthcare funding.</span></h1>
+      <p class="tagline">Managed care technology and cost-containment solutions for South Africa’s healthcare funders since 1986.</p>
+    </div>
+    <div class="meta">
+      <div><b>Est. 1986</b>Johannesburg, South Africa</div>
+      <div><b>Level 1 B-BBEE</b>Broad-Based Black Economic Empowerment</div>
+      <div><b>www.mhs.co.za</b>173 Frederick Drive, Northcliff</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 · AT A GLANCE ============ -->
+<section class="page">
+  <div class="runhead"><span>MHS · Managed Healthcare Systems</span><span>01 · Who we are</span></div>
+  <div class="inner">
+    <div class="eyebrow">01 · Who we are</div>
+    <h1>MHS at a glance</h1>
+    <p class="lead">MHS is a South African provider of managed care technology and healthcare cost-containment solutions. We combine clinical expertise, software, advisory capability and expenditure analytics to help funders promote the appropriate use of healthcare resources.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n">1986</div><div class="l">Year established</div></div>
+      <div class="stat"><div class="n">40</div><div class="l">Years of healthcare funding experience</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">Specialist managed care solutions</div></div>
+      <div class="stat"><div class="n">L1</div><div class="l">B-BBEE contributor status</div></div>
+    </div>
+
+    <div class="two">
+      <div class="card fill">
+        <div class="eyebrow" style="color:#3f95d6">Our mission</div>
+        <h2 style="margin-top:2mm">Rational, appropriate, cost-effective care</h2>
+        <p>To design, deliver and manage integrated managed care solutions that support clinically appropriate and cost-effective patient care.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Our strategic focus</div>
+        <h2 style="margin-top:2mm">Better stewardship of healthcare funding</h2>
+        <p class="muted">Reducing avoidable waste and inappropriate utilisation, and supporting quality patient outcomes through evidence-led decisions and integrated technology.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Who we serve</h2>
+      <div class="clients">
+        <div class="client ph"><img src="media/clinicians.jpg" alt=""><span>Medical schemes</span></div>
+        <div class="client ph"><img src="media/tablet.jpg" alt=""><span>Scheme administrators</span></div>
+        <div class="client ph"><img src="media/consultation.jpg" alt=""><span>Health insurers</span></div>
+        <div class="client ph"><img src="media/corridor-team.jpg" alt=""><span>Corporate clients</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Two ways to deploy</h2>
+      <p class="muted" style="font-size:9pt">Our licensed solutions are configured to each client’s benefit rules and run where it suits the client best.</p>
+      <div class="deploy">
+        <div class="opt"><div class="k">Option A</div><h3 style="margin-top:1mm">Hosted on the MHS platform</h3><p class="muted" style="font-size:8.8pt">MHS runs and supports the technology, so clients can start quickly without building infrastructure.</p></div>
+        <div class="or">OR</div>
+        <div class="opt"><div class="k">Option B</div><h3 style="margin-top:1mm">Within the client’s environment</h3><p class="muted" style="font-size:8.8pt">Solutions are licensed and implemented inside the client’s own systems, keeping data and workflows in-house.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="runfoot"><span>MHS · www.mhs.co.za</span><b>02</b></div>
+</section>
+
+<!-- ============ PAGE 3 · SOLUTIONS ============ -->
+<section class="page">
+  <div class="runhead"><span>MHS · Managed Healthcare Systems</span><span>02 · What we do</span></div>
+  <div class="inner">
+    <div class="eyebrow">02 · What we do</div>
+    <h1>Our solutions</h1>
+    <p class="lead">Five specialist solutions covering the highest-cost areas of healthcare funding, from hospital admission to complex chronic care.</p>
+
+    <div class="solutions">
+      <div class="sol">
+        <div class="shot"><img src="media/ward-round.jpg" alt=""></div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6M12 7v4M10 9h4"/></svg></div>
+        <div class="code">HUM</div>
+        <h3>Hospital Utilisation Management</h3>
+        <p>Admission screening and authorisation tools that guide decisions on the right care setting, expected length of stay and treatment.</p>
+        <ul><li>Admission screening &amp; authorisation</li><li>Re-authorisation as clinical needs change</li><li>Case reporting to inform future admissions</li></ul>
+      </div>
+      <div class="sol">
+        <div class="shot"><img src="media/chart-review.jpg" alt=""></div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 13l2 2 4-4"/></svg></div>
+        <div class="code">Hospicheq</div>
+        <h3>Hospital Account Auditing</h3>
+        <p>Our own specialist auditing system checks hospital accounts against tariffs, modifiers, procedure combinations, quantities and charges.</p>
+        <ul><li>Electronic claims receipt</li><li>Error notification &amp; adjudication feedback</li><li>Faster reconciliation and payment</li></ul>
+      </div>
+      <div class="sol">
+        <div class="shot"><img src="media/scans.jpg" alt=""></div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/><path d="M9 12h6M12 9v6"/></svg></div>
+        <div class="code">Oncology</div>
+        <h3>Oncology Case Management</h3>
+        <p>Treatment authorisation aligned with benefit rules, clinical protocols and formularies.</p>
+        <ul><li>Chemotherapy &amp; radiotherapy authorisation</li><li>Related investigations &amp; interventions</li><li>Programme activity &amp; spend reporting</li></ul>
+      </div>
+      <div class="sol">
+        <div class="shot"><img src="media/dialysis.jpg" alt=""></div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 4c-3 0-5 3-5 7s2 9 5 9c1.5 0 2-1.5 2-3V7c0-1.7-.5-3-2-3z"/><path d="M15 4c3 0 5 3 5 7s-2 9-5 9c-1.5 0-2-1.5-2-3V7c0-1.7.5-3 2-3z"/></svg></div>
+        <div class="code">Renal</div>
+        <h3>Renal Case Management</h3>
+        <p>Supports renal treatment planning, authorisation and designated service provider requirements.</p>
+        <ul><li>Treatment planning &amp; authorisation</li><li>Associated medicines management</li><li>Membership &amp; care activity reporting</li></ul>
+      </div>
+      <div class="sol wide">
+        <div style="display:flex; gap:5mm; align-items:flex-start">
+          <div class="ic" style="flex:none"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <div>
+            <div class="code">Analytics</div>
+            <h3>High-Cost Member Management &amp; Analytics</h3>
+            <p>Healthcare expenditure monitoring, utilisation analysis and trend reporting that help funders spot emerging risks early and prioritise where to intervene.</p>
+          </div>
+        </div>
+        <ul><li>Expenditure monitoring</li><li>Utilisation analysis</li><li>Trend &amp; risk reporting</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="runfoot"><span>MHS · www.mhs.co.za</span><b>03</b></div>
+</section>
+
+<!-- ============ PAGE 4 · HOW WE WORK ============ -->
+<section class="page">
+  <div class="runhead"><span>MHS · Managed Healthcare Systems</span><span>03 · How we work</span></div>
+  <div class="inner">
+    <div class="eyebrow">03 · How we work</div>
+    <h1>Our approach</h1>
+    <p class="lead">Every decision we support balances three things: clinical suitability, affordability and quality of care.</p>
+
+    <div class="principles">
+      <div class="pr"><div class="num">01</div><h3>Evidence-based</h3><p>Research, clinical guidelines and industry standards inform every decision.</p></div>
+      <div class="pr"><div class="num">02</div><h3>Integrated</h3><p>Information connects across the full managed care process.</p></div>
+      <div class="pr"><div class="num">03</div><h3>Collaborative</h3><p>Clinician input combined with structured, consistent protocols.</p></div>
+      <div class="pr"><div class="num">04</div><h3>Clear communication</h3><p>Authorisations and clinical requirements made clear to every stakeholder.</p></div>
+      <div class="pr"><div class="num">05</div><h3>Balanced delivery</h3><p>Clinical suitability, affordability and care quality, weighed together.</p></div>
+      <div class="pr"><div class="num">06</div><h3>Data-driven</h3><p>Reliable information guides every analysis and decision.</p></div>
+    </div>
+
+    <div class="section">
+      <h2>What funders gain</h2>
+      <div class="outcomes">
+        <div class="oc"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Stronger oversight</b> of hospital expenditure</span></div>
+        <div class="oc"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Consistent clinical decisions</b> across cases</span></div>
+        <div class="oc"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>More transparent</b> claims processes</span></div>
+        <div class="oc"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Informed management</b> of healthcare resources</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Our values</h2>
+      <div class="chips">
+        <span class="chip">Professionalism</span><span class="chip">Innovation &amp; learning</span><span class="chip">Customer orientation</span><span class="chip">Partnership</span><span class="chip">Results orientation</span>
+      </div>
+    </div>
+
+    <div class="band" style="height:17mm;margin:auto 0 5mm"><img src="media/hero-poster.jpg" alt="" style="object-position:50% 35%"></div>
+    <div class="bbbee">
+      <div class="badge"><div><div class="lv">Level</div><div class="big">1</div><div class="bb">B-BBEE</div></div></div>
+      <div>
+        <h2>Transformation &amp; supplier development</h2>
+        <p>MHS is a Level 1 B-BBEE company. We welcome Enterprise and Supplier Development (ESD) partnerships with medical schemes, administrators, insurers and corporate organisations, supporting sustainable enterprise growth, skills development, technology enablement and access to procurement opportunities.</p>
+      </div>
+    </div>
+  </div>
+  <div class="runfoot"><span>MHS · www.mhs.co.za</span><b>04</b></div>
+</section>
+
+<!-- ============ PAGE 5 · LEADERSHIP ============ -->
+<section class="page">
+  <div class="runhead"><span>MHS · Managed Healthcare Systems</span><span>04 · Leadership</span></div>
+  <div class="inner">
+    <div class="eyebrow">04 · Leadership</div>
+    <h1>Board of directors</h1>
+    <p class="lead">A board of medical doctors with deep experience across public health policy, medical schemes, managed care and healthcare enterprise.</p>
+
+    <div class="leaders">
+      <div class="leader">
+        <div class="avatar">TB<small>Photo</small></div>
+        <div>
+          <div class="role">Chairperson</div>
+          <h2>Dr Thuthula Balfour</h2>
+          <div class="creds"><span class="cred">MBChB</span><span class="cred">Fellowship, Public Health Medicine</span><span class="cred">MBA, GIBS</span><span class="cred">Dip. Health Services Mgmt</span><span class="cred">Dip. Occupational Health</span><span class="cred">Dip. Tropical Medicine</span></div>
+          <p>A medical practitioner with a background in public health, occupational health, health policy and healthcare leadership. Her career spans municipal health, health policy at the Development Bank, international health liaison and SADC coordination at the National Department of Health, and health leadership at the Chamber of Mines. She now holds leadership roles at MHS and MEDSYS.</p>
+        </div>
+      </div>
+      <div class="leader">
+        <div class="avatar">SM<small>Photo</small></div>
+        <div>
+          <div class="role">Director</div>
+          <h2>Dr Solly Motuba</h2>
+          <div class="creds"><span class="cred">MBChB, MEDUNSA</span><span class="cred">MBA, University of Pretoria</span><span class="cred">FILPA Healthcare</span><span class="cred">Former CCO, Metropolitan Health</span></div>
+          <p>His career spans clinical practice, medical scheme leadership, managed care and entrepreneurship, including leadership roles at Medicover, Medical Aid for Correctional Services, Sechaba Health Services and SAMA. He co-founded Vmed and Cure Day Clinics, and retired as Chief Commercial Officer of Metropolitan Health in 2023. He now focuses on sustainable solutions that improve access to affordable healthcare and address unemployment among healthcare professionals.</p>
+        </div>
+      </div>
+      <div class="leader">
+        <div class="avatar">GR<small>Photo</small></div>
+        <div>
+          <div class="role">Director</div>
+          <h2>Dr Gwen Ramokgopa</h2>
+          <div class="creds"><span class="cred">MBChB, MEDUNSA</span><span class="cred">MPH, MEDUNSA</span><span class="cred">Former Deputy Minister of Health</span></div>
+          <p>Further trained in health economics and financing, strategic management, marketing and leadership development. She has served as Gauteng MEC for Health, Executive Mayor of Tshwane, Deputy Minister of Health and National Health Programs Manager at the Independent Development Trust, and was co-founder and first CEO of SAMDP Investment Holdings.</p>
+        </div>
+      </div>
+    </div>
+    <div class="band" style="height:40mm;margin-top:auto"><img src="media/doctor-tablet.jpg" alt="" style="object-position:50% 30%"><div class="cap">Clinical leadership behind every managed care decision.</div></div>
+    <p class="credit">Photography: Pexels stock (free licence), for layout only. Director portraits to be supplied by MHS.</p>
+  </div>
+  <div class="runfoot"><span>MHS · www.mhs.co.za</span><b>05</b></div>
+</section>
+
+<!-- ============ PAGE 6 · BACK COVER / CONTACT ============ -->
+<section class="page back">
+  <img class="photo" src="media/nurse-care.jpg" alt="">
+  <div class="shade"></div>
+  <svg class="bg" style="position:absolute;inset:0" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="-60" y="250" width="200" height="36" rx="18" fill="#0d4e80" fill-opacity=".3" transform="rotate(-45 40 268)"/>
+    <rect x="150" y="-25" width="120" height="18" rx="9" fill="none" stroke="#3f95d6" stroke-opacity=".3" stroke-width=".5" transform="rotate(-45 210 -16)"/>
+  </svg>
+  <div class="content">
+    <div class="eyebrow" style="color:#3f95d6">05 · Contact &amp; partnerships</div>
+    <h1 style="margin-top:3mm">Let’s talk.</h1>
+    <p class="lead">Whether you are a medical scheme, administrator, insurer or corporate client, we would welcome a conversation about how MHS can support your managed care programme.</p>
+
+    <div class="contact-grid">
+      <div class="ci"><div class="k">Office</div><div class="v">011 472 8064<span>Monday – Friday, 08:00 – 17:00</span></div></div>
+      <div class="ci"><div class="k">Chairperson</div><div class="v">Dr Thuthula Balfour<span>082 825 8716</span></div></div>
+      <div class="ci"><div class="k">Address</div><div class="v">173 Frederick Drive<span>Northcliff, Johannesburg, 2195, South Africa</span></div></div>
+      <div class="ci"><div class="k">Online</div><div class="v">www.mhs.co.za<span>Company registration 1995/006988/07</span></div></div>
+    </div>
+
+    <div class="esd">
+      <div>
+        <h2>Become an ESD partner</h2>
+        <p>MHS welcomes Enterprise and Supplier Development partnerships. Contact Dr Thuthula Balfour, Chairperson, to discuss opportunities.</p>
+      </div>
+      <div class="cta">Contact us →</div>
+    </div>
+
+    <div class="foot">
+      <div class="brand"><svg class="logo-svg" style="height:12mm" viewBox="0 0 352 100" role="img" aria-label="MHS Managed Healthcare Systems"><use href="#mhs-icon" x="0" y="10" width="80" height="80"/><text x="92" y="66" font-family="'Source Serif 4',Georgia,serif" font-weight="700" font-size="62" fill="#fff" letter-spacing="-1">MHS</text><text x="94" y="86" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="9.4" fill="#9fc3e3" letter-spacing="3.1">MANAGED HEALTHCARE SYSTEMS</text></svg></div>
+      <div style="text-align:right">Managed Healthcare Systems<br>Intelligent managed care. Responsible healthcare funding.</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
