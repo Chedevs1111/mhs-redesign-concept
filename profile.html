@@ -4,33 +4,38 @@
 <meta charset="utf-8">
 <title>MHS — Corporate Profile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
   :root {
-    --navy: #061f36;
-    --navy-2: #0d4e80;
-    --ink: #121212;
-    --serif: "Source Serif 4", Georgia, serif;
-    --teal: #0d4e80;
-    --teal-2: #3f95d6;
-    --mint: #eaf2f9;
-    --sand: #f5f8fb;
-    --text: #26323d;
-    --muted: #5d6b78;
-    --line: #dfe6ec;
+    --navy: #0b2233;
+    --navy-2: #11324a;
+    --ink: #0f1c26;
+    --serif: "Fraunces", Georgia, serif;
+    --teal: #0f8a84;
+    --teal-2: #14a39b;
+    --teal-deep: #0a5f62;
+    --gold: #c9a86a;
+    --gold-deep: #9c7a3c;
+    --gold-soft: #efe4cc;
+    --mint: #e6f4f2;
+    --sand: #f7f5f0;
+    --text: #33424d;
+    --muted: #6b7780;
+    --line: #e5e1d8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #c9d2d8; }
-  body { font-family: "Figtree", "Helvetica Neue", Arial, sans-serif; color: var(--text); font-size: 10pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #d9d4c9; }
+  body { font-family: "Manrope", "Helvetica Neue", Arial, sans-serif; color: var(--text); font-size: 10pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .page { width: 210mm; height: 297mm; margin: 0 auto 10mm; background: #fff; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
   .page:last-child { page-break-after: auto; break-after: auto; }
   @media print { html, body { background: #fff; } .page { margin: 0; } }
 
   .inner { padding: 20mm 18mm 24mm; height: 100%; display: flex; flex-direction: column; }
-  .eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); }
-  h1 { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 30pt; line-height: 1.05; letter-spacing: -.01em; margin: 3mm 0 5mm; }
-  h2 { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 13pt; margin-bottom: 2mm; }
+  .eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); display: flex; align-items: center; gap: 3mm; }
+  .eyebrow::before { content: ""; width: 7mm; height: .3mm; background: var(--gold); }
+  h1 { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: 30pt; line-height: 1.05; letter-spacing: -.01em; margin: 3mm 0 5mm; }
+  h2 { font-family: var(--serif); font-weight: 600; color: var(--ink); font-size: 13pt; margin-bottom: 2mm; }
   h3 { font-family: var(--serif); font-weight: 600; color: var(--ink); font-size: 10.5pt; margin-bottom: 1.5mm; }
   p { color: var(--text); }
   .lead { font-size: 12pt; font-weight: 400; color: var(--muted); line-height: 1.55; max-width: 160mm; }
@@ -38,7 +43,7 @@
 
   .runhead { position: absolute; top: 9mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .runfoot { position: absolute; bottom: 9mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.5pt; color: var(--muted); border-top: 0.3mm solid var(--line); padding-top: 3mm; }
-  .runfoot b { color: var(--teal); font-weight: 800; font-size: 9pt; }
+  .runfoot b { color: var(--gold-deep); font-weight: 800; font-size: 9pt; }
 
   .logo-w { height: 15mm; width: auto; filter: brightness(0) invert(1); display: block; }
 
@@ -48,20 +53,20 @@
   .cover .content { position: relative; height: 100%; padding: 22mm 20mm; display: flex; flex-direction: column; }
   .cover .brand { display: flex; align-items: center; gap: 4mm; }
   .cover .brand .name { font-weight: 900; font-size: 15pt; letter-spacing: .04em; }
-  .cover .brand .sub { font-size: 7.5pt; letter-spacing: .22em; text-transform: uppercase; color: #9fb6c9; }
+  .cover .brand .sub { font-size: 7.5pt; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
   .cover .title { margin-top: auto; }
-  .cover .tag { display: inline-block; font-size: 8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #fff; background: var(--teal); padding: 1.6mm 3.5mm; border-radius: 1mm; }
-  .cover h1 { color: #fff; font-size: 42pt; margin: 6mm 0 6mm; }
-  .cover h1 span { color: var(--teal-2); }
+  .cover .tag { display: inline-block; font-size: 8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--navy); background: var(--gold); padding: 1.6mm 3.5mm; border-radius: 10mm; }
+  .cover h1 { color: #fff; font-size: 44pt; font-weight: 300; margin: 6mm 0 6mm; }
+  .cover h1 span { color: var(--gold); font-style: italic; }
   .cover .tagline { font-size: 15pt; font-weight: 300; color: #d6e6ea; line-height: 1.45; max-width: 120mm; }
-  .cover .meta { margin-top: 22mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; border-top: 0.3mm solid rgba(255,255,255,.2); padding-top: 6mm; }
+  .cover .meta { margin-top: 22mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; border-top: 0.3mm solid rgba(201,168,106,.45); padding-top: 6mm; }
   .cover .meta div { font-size: 8pt; color: #b9cfd6; }
   .cover .meta b { display: block; color: #fff; font-size: 10.5pt; font-weight: 700; margin-bottom: .5mm; }
 
   /* ---------- AT A GLANCE ---------- */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 7mm 0 8mm; }
-  .stat { background: var(--mint); border-radius: 2.5mm; padding: 5mm 4mm; border-top: 1.2mm solid var(--teal); }
-  .stat .n { font-family: var(--serif); font-size: 22pt; font-weight: 700; color: var(--teal); line-height: 1; }
+  .stat { background: var(--mint); border-radius: 2.5mm; padding: 5mm 4mm; border-top: 1.2mm solid var(--gold); }
+  .stat .n { font-family: var(--serif); font-size: 24pt; font-weight: 400; color: var(--teal-deep); line-height: 1; }
   .stat .l { font-size: 8pt; color: var(--muted); margin-top: 2mm; line-height: 1.35; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
   .card { border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 5mm; }
@@ -74,7 +79,7 @@
   .deploy { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4mm; align-items: stretch; margin-top: 3mm; }
   .deploy .opt { background: var(--mint); border-radius: 2.5mm; padding: 5mm; }
   .deploy .opt .k { font-size: 7.5pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
-  .deploy .or { align-self: center; font-weight: 900; color: var(--teal); font-size: 9pt; }
+  .deploy .or { align-self: center; font-weight: 800; color: var(--gold-deep); font-size: 9pt; }
   .section { margin-top: 7mm; }
 
   /* ---------- SOLUTIONS ---------- */
@@ -87,32 +92,32 @@
   .sol ul { list-style: none; margin-top: auto; border-top: 0.3mm dashed var(--line); padding-top: 2.5mm; }
   .sol li { font-size: 8.5pt; padding-left: 4mm; position: relative; margin-bottom: .8mm; }
   .sol li::before { content: ""; position: absolute; left: 0; top: 2.2mm; width: 2.4mm; height: 1mm; border-radius: 1mm; background: var(--teal); transform: rotate(-45deg); }
-  .sol.wide { grid-column: span 2; background: var(--navy); border: none; }
+  .sol.wide { grid-column: span 2; background: var(--navy); border: 0.3mm solid rgba(201,168,106,.5); }
   .sol.wide h3 { color: #fff; }
   .sol.wide p { color: #bdd0e0; }
   .sol.wide .ic { background: rgba(255,255,255,.1); }
   .sol.wide .ic svg { stroke: var(--teal-2); }
-  .sol.wide .code { color: var(--teal-2); }
+  .sol.wide .code { color: var(--gold); }
   .sol.wide ul { border-top-color: rgba(255,255,255,.2); display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; }
   .sol.wide li { color: #fff; }
-  .sol.wide li::before { background: var(--teal-2); }
+  .sol.wide li::before { background: var(--gold); }
 
   /* ---------- HOW WE WORK ---------- */
   .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 5mm; }
   .pr { padding: 4.5mm; border-radius: 2.5mm; background: var(--sand); }
-  .pr .num { font-family: var(--serif); font-size: 18pt; font-weight: 700; color: var(--teal); line-height: 1; margin-bottom: 2mm; }
+  .pr .num { font-family: var(--serif); font-size: 20pt; font-weight: 300; color: var(--gold-deep); line-height: 1; margin-bottom: 2mm; }
   .pr p { font-size: 8.8pt; color: var(--muted); }
   .chips { display: flex; flex-wrap: wrap; gap: 2.5mm; margin-top: 3mm; }
   .chip { border: 0.4mm solid var(--teal); color: var(--teal); border-radius: 10mm; padding: 1.3mm 3.2mm; font-size: 8pt; font-weight: 700; }
   .outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; margin-top: 3mm; }
   .oc { display: flex; gap: 3mm; align-items: flex-start; font-size: 9pt; }
-  .oc .tick { flex: none; width: 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--teal); display: grid; place-items: center; }
-  .oc .tick svg { width: 3.2mm; height: 3.2mm; stroke: #fff; stroke-width: 3; fill: none; }
-  .bbbee { display: grid; grid-template-columns: 34mm 1fr; gap: 6mm; align-items: center; background: var(--navy); border-radius: 3mm; padding: 6mm; color: #fff; margin-top: auto; }
-  .badge { width: 34mm; height: 34mm; border-radius: 50%; border: 1mm solid var(--teal-2); display: grid; place-items: center; text-align: center; }
+  .oc .tick { flex: none; width: 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--gold); display: grid; place-items: center; }
+  .oc .tick svg { width: 3.2mm; height: 3.2mm; stroke: var(--navy); stroke-width: 3; fill: none; }
+  .bbbee { display: grid; grid-template-columns: 34mm 1fr; gap: 6mm; align-items: center; background: radial-gradient(70mm 50mm at 100% 0%, rgba(201,168,106,.25), transparent 70%), var(--navy); border-radius: 3mm; padding: 6mm; color: #fff; margin-top: auto; }
+  .badge { width: 34mm; height: 34mm; border-radius: 50%; border: .6mm solid var(--gold); box-shadow: inset 0 0 0 2mm rgba(201,168,106,.08); display: grid; place-items: center; text-align: center; }
   .badge .lv { font-size: 8pt; letter-spacing: .2em; color: #9fb6c9; text-transform: uppercase; }
-  .badge .big { font-family: var(--serif); font-size: 26pt; font-weight: 700; line-height: 1; color: #fff; }
-  .badge .bb { font-size: 8pt; font-weight: 700; letter-spacing: .14em; color: var(--teal-2); }
+  .badge .big { font-family: var(--serif); font-size: 28pt; font-weight: 300; line-height: 1; color: var(--gold); }
+  .badge .bb { font-size: 8pt; font-weight: 700; letter-spacing: .14em; color: #fff; }
   .bbbee h2 { color: #fff; }
   .bbbee p { color: #d0e1e6; font-size: 9.2pt; }
 
@@ -120,14 +125,14 @@
   .leaders { display: flex; flex-direction: column; gap: 5mm; margin-top: 6mm; }
   .leader { display: grid; grid-template-columns: 30mm 1fr; gap: 6mm; padding-bottom: 5mm; border-bottom: 0.3mm solid var(--line); }
   .leader:last-child { border-bottom: none; }
-  .avatar { width: 30mm; height: 36mm; border-radius: 2.5mm; background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%); display: grid; place-items: center; color: #fff; font-family: var(--serif); font-size: 21pt; font-weight: 700; overflow: hidden; letter-spacing: .04em; position: relative; }
+  .avatar { width: 30mm; height: 36mm; border-radius: 2.5mm; background: radial-gradient(120% 90% at 30% 10%, var(--teal-2), var(--teal-deep) 45%, var(--navy) 100%); display: grid; place-items: center; color: #fff; font-family: var(--serif); font-size: 22pt; font-weight: 300; border-bottom: 1mm solid var(--gold); overflow: hidden; letter-spacing: .04em; position: relative; }
   .avatar::before { content: ""; position: absolute; width: 150%; height: 30%; background: rgba(255,255,255,.07); transform: rotate(-45deg); }
   .avatar small { position: absolute; bottom: 2mm; font-size: 6pt; font-weight: 400; letter-spacing: .12em; opacity: .7; text-transform: uppercase; }
   .role { font-size: 7.5pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin-bottom: 1mm; }
   .leader h2 { font-size: 15pt; margin-bottom: 2mm; }
   .leader p { font-size: 9pt; color: var(--muted); }
   .creds { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 0 0 2.5mm; }
-  .cred { background: var(--mint); color: #082f50; font-size: 7.5pt; font-weight: 700; border-radius: 1mm; padding: .8mm 2.2mm; }
+  .cred { background: var(--mint); color: var(--teal-deep); font-size: 7.5pt; font-weight: 700; border-radius: 1mm; padding: .8mm 2.2mm; }
 
   /* ---------- BACK COVER ---------- */
   .back { background: var(--navy); color: #fff; }
@@ -136,37 +141,37 @@
   .back .lead { color: #d0e1e6; }
   .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 10mm; }
   .ci { background: rgba(255,255,255,.06); border: 0.3mm solid rgba(255,255,255,.14); border-radius: 2.5mm; padding: 5mm; }
-  .ci .k { font-size: 7.5pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 1.5mm; }
+  .ci .k { font-size: 7.5pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5mm; }
   .ci .v { font-size: 11pt; font-weight: 700; color: #fff; line-height: 1.4; }
   .ci .v span { display: block; font-size: 8.5pt; font-weight: 400; color: #b9cfd6; }
-  .esd { margin-top: 8mm; background: var(--teal); border-radius: 3mm; padding: 7mm; display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; }
+  .esd { margin-top: 8mm; background: linear-gradient(135deg, var(--teal-deep), var(--navy-2)); border: 0.3mm solid rgba(201,168,106,.6); border-radius: 3mm; padding: 7mm; display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; }
   .esd h2 { color: #fff; font-size: 15pt; }
   .esd p { color: #d6e5f1; font-size: 9.5pt; }
-  .esd .cta { background: #fff; color: var(--teal); font-weight: 700; border-radius: 10mm; font-size: 9pt; padding: 3mm 5mm; border-radius: 1.5mm; white-space: nowrap; }
-  .back .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-size: 8pt; color: #9fb7c0; border-top: 0.3mm solid rgba(255,255,255,.2); padding-top: 5mm; }
+  .esd .cta { background: var(--gold); color: var(--navy); font-weight: 700; border-radius: 10mm; font-size: 9pt; padding: 3mm 5mm; border-radius: 1.5mm; white-space: nowrap; }
+  .back .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-size: 8pt; color: #9fb7c0; border-top: 0.3mm solid rgba(201,168,106,.45); padding-top: 5mm; }
   .back .foot .brand { display: flex; align-items: center; gap: 3mm; color: #fff; font-weight: 900; font-size: 12pt; }
 
   /* photography + refined logo */
   .logo-svg { height: 17mm; width: auto; display: block; }
   .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .cover .photo { object-position: 60% 30%; }
-  .cover .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,31,54,.55) 0%, rgba(6,31,54,.35) 30%, rgba(6,31,54,.92) 62%, #061f36 100%), linear-gradient(90deg, rgba(6,31,54,.6), transparent 70%); }
-  .back .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,31,54,.9) 0%, rgba(6,31,54,.96) 55%, #061f36 100%); }
+  .cover .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,34,51,.55) 0%, rgba(11,34,51,.35) 30%, rgba(11,34,51,.92) 62%, #0b2233 100%), linear-gradient(90deg, rgba(11,34,51,.6), transparent 70%); }
+  .back .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,34,51,.9) 0%, rgba(11,34,51,.96) 55%, #0b2233 100%); }
   .client.ph { position: relative; overflow: hidden; height: 30mm; padding: 0; border: 0; display: flex; align-items: flex-end; color: #fff; text-align: left; }
   .client.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .client.ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,31,54,.92) 15%, rgba(6,31,54,0) 70%); }
+  .client.ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,34,51,.92) 15%, rgba(11,34,51,0) 70%); }
   .client.ph span { position: relative; z-index: 1; padding: 3mm; font-size: 8.5pt; }
   .sol .shot { height: 14mm; margin: -5mm -5mm 4mm; border-radius: 2mm 2mm 0 0; overflow: hidden; }
   .sol .shot img { width: 100%; height: 100%; object-fit: cover; }
   .band { position: relative; border-radius: 3mm; overflow: hidden; margin-top: 7mm; }
   .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .band .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 4mm 5mm; background: linear-gradient(0deg, rgba(6,31,54,.9), rgba(6,31,54,0)); color: #fff; font-size: 9pt; font-weight: 600; }
-  .credit { font-size: 6.5pt; color: #7f97ad; margin-top: 2mm; }
+  .band .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 4mm 5mm; background: linear-gradient(0deg, rgba(11,34,51,.9), rgba(11,34,51,0)); color: #fff; font-size: 9pt; font-weight: 600; }
+  .credit { font-size: 6.5pt; color: var(--muted); margin-top: 2mm; }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="iL"><rect width="39.6" height="64"/></clipPath><clipPath id="iR"><rect x="41.8" width="30" height="64"/></clipPath>
-<symbol id="mhs-icon" viewBox="0 0 64 64"><g transform="rotate(-45 32 32)"><rect x="3" y="20" width="58" height="24" rx="12" fill="#3f95d6" clip-path="url(#iL)"/><rect x="3" y="20" width="58" height="24" rx="12" fill="#ffffff" fill-opacity=".9" clip-path="url(#iR)"/></g><path d="M22.1 31.4h5v5.5h5.5v5h-5.5v5.5h-5v-5.5h-5.5v-5h5.5z" fill="#061f36"/></symbol></defs></svg>
+<linearGradient id="crN" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#24577a"/><stop offset="1" stop-color="#0b2233"/></linearGradient><linearGradient id="crG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3c98f"/><stop offset=".5" stop-color="#c9a86a"/><stop offset="1" stop-color="#9c7a3c"/></linearGradient><linearGradient id="crT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14a39b"/><stop offset="1" stop-color="#0a5f62"/></linearGradient><linearGradient id="hx-gN" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#2a5f82"/><stop offset=".55" stop-color="#11324a"/><stop offset="1" stop-color="#0b2233"/></linearGradient><linearGradient id="hx-gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e2b8"/><stop offset=".35" stop-color="#d9bc80"/><stop offset=".65" stop-color="#b8924c"/><stop offset="1" stop-color="#e3c98f"/></linearGradient><linearGradient id="hx-gGv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e2b8"/><stop offset=".5" stop-color="#c9a86a"/><stop offset="1" stop-color="#9c7a3c"/></linearGradient><linearGradient id="hx-gT" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#16a79e"/><stop offset=".6" stop-color="#0a5f62"/><stop offset="1" stop-color="#0b2233"/></linearGradient><linearGradient id="hx-gShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><symbol id="mhs-icon" viewBox="0 0 160 150"><path d="M56.4 124.4A63 63 0 0 1 26.6 32.6" fill="none" stroke="#b8924c" stroke-width="1.2"/><path d="M103.6 124.4A63 63 0 0 0 133.4 32.6" fill="none" stroke="#b8924c" stroke-width="1.2"/><ellipse cx="61.7" cy="122.9" rx="6.2" ry="2.5" transform="rotate(344.0 61.7 122.9)" fill="url(#hx-gGv)"/><ellipse cx="98.3" cy="122.9" rx="6.2" ry="2.5" transform="rotate(-164.0 98.3 122.9)" fill="url(#hx-gGv)"/><ellipse cx="59.1" cy="129.2" rx="6.2" ry="2.5" transform="rotate(420.0 59.1 129.2)" fill="url(#hx-gGv)"/><ellipse cx="100.9" cy="129.2" rx="6.2" ry="2.5" transform="rotate(-240.0 100.9 129.2)" fill="url(#hx-gGv)"/><ellipse cx="49.8" cy="117.6" rx="6.2" ry="2.5" transform="rotate(356.5 49.8 117.6)" fill="url(#hx-gGv)"/><ellipse cx="110.2" cy="117.6" rx="6.2" ry="2.5" transform="rotate(-176.5 110.2 117.6)" fill="url(#hx-gGv)"/><ellipse cx="46.0" cy="123.2" rx="6.2" ry="2.5" transform="rotate(432.5 46.0 123.2)" fill="url(#hx-gGv)"/><ellipse cx="114.0" cy="123.2" rx="6.2" ry="2.5" transform="rotate(-252.5 114.0 123.2)" fill="url(#hx-gGv)"/><ellipse cx="39.4" cy="109.8" rx="6.2" ry="2.5" transform="rotate(369.0 39.4 109.8)" fill="url(#hx-gGv)"/><ellipse cx="120.6" cy="109.8" rx="6.2" ry="2.5" transform="rotate(-189.0 120.6 109.8)" fill="url(#hx-gGv)"/><ellipse cx="34.4" cy="114.4" rx="6.2" ry="2.5" transform="rotate(445.0 34.4 114.4)" fill="url(#hx-gGv)"/><ellipse cx="125.6" cy="114.4" rx="6.2" ry="2.5" transform="rotate(-265.0 125.6 114.4)" fill="url(#hx-gGv)"/><ellipse cx="30.8" cy="100.0" rx="6.2" ry="2.5" transform="rotate(381.5 30.8 100.0)" fill="url(#hx-gGv)"/><ellipse cx="129.2" cy="100.0" rx="6.2" ry="2.5" transform="rotate(-201.5 129.2 100.0)" fill="url(#hx-gGv)"/><ellipse cx="25.0" cy="103.4" rx="6.2" ry="2.5" transform="rotate(457.5 25.0 103.4)" fill="url(#hx-gGv)"/><ellipse cx="135.0" cy="103.4" rx="6.2" ry="2.5" transform="rotate(-277.5 135.0 103.4)" fill="url(#hx-gGv)"/><ellipse cx="24.6" cy="88.5" rx="6.2" ry="2.5" transform="rotate(394.0 24.6 88.5)" fill="url(#hx-gGv)"/><ellipse cx="135.4" cy="88.5" rx="6.2" ry="2.5" transform="rotate(-214.0 135.4 88.5)" fill="url(#hx-gGv)"/><ellipse cx="18.2" cy="90.6" rx="6.2" ry="2.5" transform="rotate(470.0 18.2 90.6)" fill="url(#hx-gGv)"/><ellipse cx="141.8" cy="90.6" rx="6.2" ry="2.5" transform="rotate(-290.0 141.8 90.6)" fill="url(#hx-gGv)"/><ellipse cx="21.1" cy="76.0" rx="6.2" ry="2.5" transform="rotate(406.5 21.1 76.0)" fill="url(#hx-gGv)"/><ellipse cx="138.9" cy="76.0" rx="6.2" ry="2.5" transform="rotate(-226.5 138.9 76.0)" fill="url(#hx-gGv)"/><ellipse cx="14.3" cy="76.7" rx="6.2" ry="2.5" transform="rotate(482.5 14.3 76.7)" fill="url(#hx-gGv)"/><ellipse cx="145.7" cy="76.7" rx="6.2" ry="2.5" transform="rotate(-302.5 145.7 76.7)" fill="url(#hx-gGv)"/><ellipse cx="20.3" cy="63.0" rx="6.2" ry="2.5" transform="rotate(419.0 20.3 63.0)" fill="url(#hx-gGv)"/><ellipse cx="139.7" cy="63.0" rx="6.2" ry="2.5" transform="rotate(-239.0 139.7 63.0)" fill="url(#hx-gGv)"/><ellipse cx="13.6" cy="62.2" rx="6.2" ry="2.5" transform="rotate(495.0 13.6 62.2)" fill="url(#hx-gGv)"/><ellipse cx="146.4" cy="62.2" rx="6.2" ry="2.5" transform="rotate(-315.0 146.4 62.2)" fill="url(#hx-gGv)"/><ellipse cx="22.4" cy="50.2" rx="6.2" ry="2.5" transform="rotate(431.5 22.4 50.2)" fill="url(#hx-gGv)"/><ellipse cx="137.6" cy="50.2" rx="6.2" ry="2.5" transform="rotate(-251.5 137.6 50.2)" fill="url(#hx-gGv)"/><ellipse cx="16.0" cy="47.9" rx="6.2" ry="2.5" transform="rotate(507.5 16.0 47.9)" fill="url(#hx-gGv)"/><ellipse cx="144.0" cy="47.9" rx="6.2" ry="2.5" transform="rotate(-327.5 144.0 47.9)" fill="url(#hx-gGv)"/><ellipse cx="27.1" cy="38.1" rx="6.2" ry="2.5" transform="rotate(444.0 27.1 38.1)" fill="url(#hx-gGv)"/><ellipse cx="132.9" cy="38.1" rx="6.2" ry="2.5" transform="rotate(-264.0 132.9 38.1)" fill="url(#hx-gGv)"/><ellipse cx="21.4" cy="34.5" rx="6.2" ry="2.5" transform="rotate(520.0 21.4 34.5)" fill="url(#hx-gGv)"/><ellipse cx="138.6" cy="34.5" rx="6.2" ry="2.5" transform="rotate(-340.0 138.6 34.5)" fill="url(#hx-gGv)"/><g transform="translate(20 5)"><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113C34 102 17 82 17 55V16C32 16 47 13 60 7Z" fill="url(#hx-gN)"/><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113Z" fill="#000" fill-opacity=".2"/><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113C34 102 17 82 17 55V16C32 16 47 13 60 7Z" fill="url(#hx-gShine)"/><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113C34 102 17 82 17 55V16C32 16 47 13 60 7Z" fill="none" stroke="url(#hx-gG)" stroke-width="3.2" stroke-linejoin="round"/><path d="M60 13.5C72 19 85 21.8 97.5 22V55C97.5 78.5 83 96.5 60 106.6C37 96.5 22.5 78.5 22.5 55V22C35 21.8 48 19 60 13.5Z" fill="none" stroke="url(#hx-gG)" stroke-opacity=".75" stroke-width="1"/><path d="M52 35H68V49H82V65H68V79H52V65H38V49H52Z" fill="#fff" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 35H68V49H82V65H68V79H60Z" fill="#d8e2e8" stroke="#d8e2e8" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 48L69 57H60Z" fill="#2cc2b8"/><path d="M69 57L60 66V57Z" fill="#0f8a84"/><path d="M60 66L51 57H60Z" fill="#0a5f62"/><path d="M51 57L60 48V57Z" fill="#14a39b"/><path d="M60 48L69 57L60 66L51 57Z" fill="none" stroke="url(#hx-gG)" stroke-width="1.3" stroke-linejoin="round"/></g><path d="M34 126L44 132L34 140H52V126Z" fill="#9c7a3c"/><path d="M126 126L116 132L126 140H108V126Z" fill="#9c7a3c"/><path d="M46 122H114V136H46Z" fill="url(#hx-gG)"/><text x="80" y="132.6" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="7.6" font-weight="800" letter-spacing="2.6" fill="#0b2233">EST · 1986</text></symbol></defs></svg>
 
 
 <!-- ============ PAGE 1 · COVER ============ -->
@@ -174,12 +179,11 @@
   <img class="photo" src="media/team.jpg" alt="">
   <div class="shade"></div>
   <svg class="bg" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#0d4e80" stop-opacity=".95"/><stop offset="1" stop-color="#0d4e80" stop-opacity="0"/></linearGradient></defs>
-    <rect x="120" y="70" width="150" height="26" rx="13" fill="#0d4e80" fill-opacity=".45" transform="rotate(-45 195 83)"/>
-    <rect x="150" y="128" width="90" height="12" rx="6" fill="none" stroke="#3f95d6" stroke-opacity=".35" stroke-width=".5" transform="rotate(-45 195 134)"/>
+    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#0f8a84" stop-opacity=".95"/><stop offset="1" stop-color="#0f8a84" stop-opacity="0"/></linearGradient></defs>
+    <rect x="150" y="128" width="90" height="12" rx="6" fill="none" stroke="#c9a86a" stroke-opacity=".35" stroke-width=".5" transform="rotate(-45 195 134)"/>
   </svg>
   <div class="content">
-    <div class="brand"><svg class="logo-svg" viewBox="0 0 352 100" role="img" aria-label="MHS Managed Healthcare Systems"><use href="#mhs-icon" x="0" y="10" width="80" height="80"/><text x="92" y="66" font-family="'Source Serif 4',Georgia,serif" font-weight="700" font-size="62" fill="#fff" letter-spacing="-1">MHS</text><text x="94" y="86" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="9.4" fill="#9fc3e3" letter-spacing="3.1">MANAGED HEALTHCARE SYSTEMS</text></svg></div>
+    <div class="brand"><svg class="logo-svg" viewBox="0 0 370 100" role="img" aria-label="MHS Managed Healthcare Systems"><use href="#mhs-icon" x="0" y="2" width="102" height="96"/><text x="112" y="66" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="60" fill="#fff" letter-spacing="1">MHS</text><text x="114" y="86" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="9.4" fill="#c9a86a" letter-spacing="3.1">MANAGED HEALTHCARE SYSTEMS</text></svg></div>
     <div class="title">
       <span class="tag">Corporate Profile</span>
       <h1>Intelligent<br>managed care.<br><span>Responsible<br>healthcare funding.</span></h1>
@@ -210,7 +214,7 @@
 
     <div class="two">
       <div class="card fill">
-        <div class="eyebrow" style="color:#3f95d6">Our mission</div>
+        <div class="eyebrow" style="color:#c9a86a">Our mission</div>
         <h2 style="margin-top:2mm">Rational, appropriate, cost-effective care</h2>
         <p>To design, deliver and manage integrated managed care solutions that support clinically appropriate and cost-effective patient care.</p>
       </div>
@@ -395,11 +399,11 @@
   <img class="photo" src="media/nurse-care.jpg" alt="">
   <div class="shade"></div>
   <svg class="bg" style="position:absolute;inset:0" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <rect x="-60" y="250" width="200" height="36" rx="18" fill="#0d4e80" fill-opacity=".3" transform="rotate(-45 40 268)"/>
-    <rect x="150" y="-25" width="120" height="18" rx="9" fill="none" stroke="#3f95d6" stroke-opacity=".3" stroke-width=".5" transform="rotate(-45 210 -16)"/>
+    <rect x="-60" y="250" width="200" height="36" rx="18" fill="#0f8a84" fill-opacity=".3" transform="rotate(-45 40 268)"/>
+    <rect x="150" y="-25" width="120" height="18" rx="9" fill="none" stroke="#c9a86a" stroke-opacity=".3" stroke-width=".5" transform="rotate(-45 210 -16)"/>
   </svg>
   <div class="content">
-    <div class="eyebrow" style="color:#3f95d6">05 · Contact &amp; partnerships</div>
+    <div class="eyebrow" style="color:#c9a86a">05 · Contact &amp; partnerships</div>
     <h1 style="margin-top:3mm">Let’s talk.</h1>
     <p class="lead">Whether you are a medical scheme, administrator, insurer or corporate client, we would welcome a conversation about how MHS can support your managed care programme.</p>
 
@@ -419,7 +423,7 @@
     </div>
 
     <div class="foot">
-      <div class="brand"><svg class="logo-svg" style="height:12mm" viewBox="0 0 352 100" role="img" aria-label="MHS Managed Healthcare Systems"><use href="#mhs-icon" x="0" y="10" width="80" height="80"/><text x="92" y="66" font-family="'Source Serif 4',Georgia,serif" font-weight="700" font-size="62" fill="#fff" letter-spacing="-1">MHS</text><text x="94" y="86" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="9.4" fill="#9fc3e3" letter-spacing="3.1">MANAGED HEALTHCARE SYSTEMS</text></svg></div>
+      <div class="brand"><svg class="logo-svg" style="height:12mm" viewBox="0 0 370 100" role="img" aria-label="MHS Managed Healthcare Systems"><use href="#mhs-icon" x="0" y="2" width="102" height="96"/><text x="112" y="66" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="60" fill="#fff" letter-spacing="1">MHS</text><text x="114" y="86" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="9.4" fill="#c9a86a" letter-spacing="3.1">MANAGED HEALTHCARE SYSTEMS</text></svg></div>
       <div style="text-align:right">Managed Healthcare Systems<br>Intelligent managed care. Responsible healthcare funding.</div>
     </div>
   </div>

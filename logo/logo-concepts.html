@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MHS logo concepts</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2233;--navy-2:#11324a;--teal:#0f8a84;--gold:#c9a86a;--ivory:#f7f5f0;--paper:#fffdf9;--line:#e5e1d8;--ink:#0f1c26;--muted:#6b7780;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased}
+.top{background:var(--navy);color:#fff;padding:70px 0 60px;text-align:center}
+.top small{font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.top h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(36px,5vw,60px);margin:14px 0 12px}
+.top p{color:rgba(255,255,255,.7);max-width:60ch;margin:auto;padding:0 20px}
+.grid{width:min(1240px,100% - 40px);margin:50px auto 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:26px}
+.c{background:var(--paper);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s;animation:in .9s var(--ease) both}
+.c:nth-child(2){animation-delay:.08s}.c:nth-child(3){animation-delay:.16s}.c:nth-child(4){animation-delay:.24s}.c:nth-child(5){animation-delay:.32s}.c:nth-child(6){animation-delay:.4s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.c:hover{transform:translateY(-6px);box-shadow:0 40px 80px -45px rgba(11,34,51,.5)}
+.stage{display:grid;grid-template-columns:1fr 1fr}
+.stage>div{display:grid;place-items:center;padding:34px 18px;min-height:230px}
+.dark{background:radial-gradient(120% 100% at 20% 0%,#1d4a63,var(--navy))}
+.light{background:var(--ivory)}
+.stage svg.mk{width:120px;height:120px;transition:transform .8s var(--ease)}
+.c:hover .stage svg.mk{transform:rotate(-6deg) scale(1.06)}
+.lock{display:flex;align-items:center;gap:14px;padding:22px 26px;border-top:1px solid var(--line)}
+.lock svg{width:44px;height:44px;flex:none}
+.lock b{font-family:Fraunces,serif;font-weight:600;font-size:26px;letter-spacing:.02em;display:block;line-height:1}
+.lock small{display:block;font-size:9px;font-weight:800;letter-spacing:.24em;margin-top:5px;color:var(--muted)}
+.lock .fav{margin-left:auto;display:flex;gap:8px;align-items:center}
+.lock .fav svg{width:16px;height:16px}.lock .fav svg+svg{width:32px;height:32px}
+.info{padding:0 26px 26px}
+.info h2{font-family:Fraunces,serif;font-weight:400;font-size:24px}
+.info h2 span{font-family:Manrope;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold);margin-right:8px}
+.info p{color:var(--muted);font-size:14.5px;line-height:1.6;margin-top:6px}
+.tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:5px 10px;border-radius:999px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 50px}
+.foot a{color:var(--teal);font-weight:700}
+/* concept D: heartbeat draws itself */
+.pulse{stroke-dasharray:180;stroke-dashoffset:180;animation:draw 2.4s var(--ease) .4s infinite}
+@keyframes draw{60%,100%{stroke-dashoffset:0}}
+/* concept F: rotating seal text */
+.spin{transform-origin:60px 60px;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pulse{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14a39b"/><stop offset="1" stop-color="#0a5f62"/></linearGradient>
+  <linearGradient id="n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4a63"/><stop offset="1" stop-color="#0b2233"/></linearGradient>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3c98f"/><stop offset=".5" stop-color="#c9a86a"/><stop offset="1" stop-color="#9c7a3c"/></linearGradient>
+  <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6f9e"/><stop offset="1" stop-color="#0b2233"/></linearGradient>
+  <path id="cross" d="M49 24h22a3 3 0 0 1 3 3v22h22a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H74v22a3 3 0 0 1-3 3H49a3 3 0 0 1-3-3V71H24a3 3 0 0 1-3-3V52a3 3 0 0 1 3-3h22V27a3 3 0 0 1 3-3z"/>
+
+  <!-- A: Grand (current site mark) -->
+  <symbol id="A" viewBox="0 0 120 120">
+    <rect x="4" y="4" width="112" height="112" rx="30" fill="url(#t)"/>
+    <use href="#cross" fill="#fff"/>
+    <rect x="49" y="49" width="22" height="22" rx="3" transform="rotate(45 60 60)" fill="url(#n)"/>
+    <rect x="55.5" y="55.5" width="9" height="9" rx="1.5" transform="rotate(45 60 60)" fill="#c9a86a"/>
+  </symbol>
+
+  <!-- B: Gold Crest -->
+  <linearGradient id="crN" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#24577a"/><stop offset="1" stop-color="#0b2233"/></linearGradient>
+  <linearGradient id="crG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3c98f"/><stop offset=".5" stop-color="#c9a86a"/><stop offset="1" stop-color="#9c7a3c"/></linearGradient>
+  <linearGradient id="crT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14a39b"/><stop offset="1" stop-color="#0a5f62"/></linearGradient>
+  <symbol id="B" viewBox="0 0 120 120">
+    <path d="M60 6l46 16v34c0 30-20 50-46 58C34 106 14 86 14 56V22z" fill="url(#crN)" stroke="#c9a86a" stroke-opacity=".55" stroke-width="1.5"/>
+    <path d="M60 12.5l40 13.9v29.6c0 26.3-17.4 43.9-40 51.2-22.6-7.3-40-24.9-40-51.2V26.4z" fill="none" stroke="url(#crG)" stroke-width="2.5"/>
+    <g transform="translate(60 57) scale(.62) translate(-60 -60)"><path d="M49 24h22a3 3 0 0 1 3 3v22h22a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H74v22a3 3 0 0 1-3 3H49a3 3 0 0 1-3-3V71H24a3 3 0 0 1-3-3V52a3 3 0 0 1 3-3h22V27a3 3 0 0 1 3-3z" fill="#fff"/></g>
+    <rect x="52.5" y="49.5" width="15" height="15" rx="2" transform="rotate(45 60 57)" fill="url(#crT)"/>
+    <rect x="57.2" y="54.2" width="5.6" height="5.6" rx="1" transform="rotate(45 60 57)" fill="#c9a86a"/>
+  </symbol>
+
+  <!-- C: Monogram medallion -->
+  <symbol id="C" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="56" fill="url(#n)"/>
+    <circle cx="60" cy="60" r="50" fill="none" stroke="url(#g)" stroke-width="2"/>
+    <circle cx="60" cy="60" r="45" fill="none" stroke="#c9a86a" stroke-opacity=".35" stroke-width=".8"/>
+    <path d="M57 22h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#14a39b"/>
+    <text x="60" y="78" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" font-weight="600" fill="#fff" letter-spacing="1">MHS</text>
+    <path d="M38 88h44" stroke="url(#g)" stroke-width="1.5"/>
+  </symbol>
+
+  <!-- D: Pulse Cross -->
+  <symbol id="D" viewBox="0 0 120 120">
+    <rect x="4" y="4" width="112" height="112" rx="30" fill="url(#b)"/>
+    <use href="#cross" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+    <path class="pulse" d="M14 62h28l7-15 9 31 8-24 5 8h35" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- E: Diamond Lattice -->
+  <symbol id="E" viewBox="0 0 120 120">
+    <g transform="rotate(45 60 60)">
+      <rect x="47" y="15" width="26" height="26" rx="5" fill="#14a39b"/>
+      <rect x="79" y="47" width="26" height="26" rx="5" fill="#2a6f9e"/>
+      <rect x="47" y="79" width="26" height="26" rx="5" fill="#0a5f62"/>
+      <rect x="15" y="47" width="26" height="26" rx="5" fill="#1d4a63"/>
+      <rect x="49" y="49" width="22" height="22" rx="4" fill="url(#g)"/>
+    </g>
+  </symbol>
+
+  <!-- F: Heritage Seal -->
+  <symbol id="F" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="57" fill="url(#n)"/>
+    <circle cx="60" cy="60" r="38" fill="none" stroke="url(#g)" stroke-width="1.5"/>
+    <path id="ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" fill="none"/>
+    <g><text font-family="Manrope, sans-serif" font-size="8.6" font-weight="800" letter-spacing="2.6" fill="#c9a86a"><textPath href="#ring">MANAGED HEALTHCARE SYSTEMS · EST. 1986 ·</textPath></text></g>
+    <g transform="translate(60 60) scale(.5) translate(-60 -60)"><use href="#cross" fill="#fff"/></g>
+    <rect x="55" y="55" width="10" height="10" rx="1.5" transform="rotate(45 60 60)" fill="#14a39b"/>
+  </symbol>
+</defs>
+</svg>
+
+<header class="top">
+  <small>Managed Healthcare Systems</small>
+  <h1>Logo concepts</h1>
+  <p>Six directions in the MHS blues with a gold accent, each shown on dark and light backgrounds, as a lockup and at favicon size. Hover a card to see it move.</p>
+</header>
+
+<main class="grid" id="grid"></main>
+<p class="foot">Concept artwork for discussion. <a href="../website/">Back to the website concept</a></p>
+
+<script>
+const C=[
+  ['A','Grand','The current site mark: the profile’s teal square, cross and navy diamond, with a gold centre stone.','Previous mark'],
+  ['B','Gold Crest','A navy shield with a gold rule. Protection and stewardship of funds, with a teal diamond and gold stone at the heart.','Chosen · in use on the site'],
+  ['C','Monogram','A formal medallion with the MHS letters set in Fraunces, a small teal cross and a gold underline.',''],
+  ['D','Pulse Cross','A gold heartbeat line drawn across an outlined cross. Clinical and modern; the line animates on screen.',''],
+  ['E','Diamond Lattice','Four blue diamonds form a cross around a gold core. Integration and data, echoing the profile’s diamond.',''],
+  ['F','Heritage Seal','A seal that reads “Managed Healthcare Systems · Est. 1986” around a white cross. Built for the 40-year story.','']
+];
+document.getElementById('grid').innerHTML=C.map(([id,name,txt,tag],i)=>`
+  <article class="c">
+    <div class="stage">
+      <div class="dark"><svg class="mk" role="img" aria-label="${name} on navy"><use href="#${id}"/></svg></div>
+      <div class="light"><svg class="mk" role="img" aria-label="${name} on ivory"><use href="#${id}"/></svg></div>
+    </div>
+    <div class="lock">
+      <svg aria-hidden="true"><use href="#${id}"/></svg>
+      <span><b>MHS</b><small>MANAGED HEALTHCARE SYSTEMS</small></span>
+      <span class="fav" title="Favicon sizes"><svg aria-hidden="true"><use href="#${id}"/></svg><svg aria-hidden="true"><use href="#${id}"/></svg></span>
+    </div>
+    <div class="info"><h2><span>${String(i+1).padStart(2,'0')}</span>${name}</h2><p>${txt}</p>${tag?`<span class="tag">${tag}</span>`:''}</div>
+  </article>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MHS crest studio</title><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="crest-studio/crest-modern.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2233;--teal:#0f8a84;--gold:#c9a86a;--gold-d:#9c7a3c;--ivory:#f7f5f0;--paper:#fffdf9;--line:#e5e1d8;--ink:#0f1c26;--muted:#6b7780;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased}
+.top{background:radial-gradient(90% 120% at 50% 0%,#1d4a63,var(--navy));color:#fff;text-align:center;padding:64px 20px 70px}
+.top svg{width:150px;height:140px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.top small{display:block;margin-top:26px;font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.top h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(34px,5vw,58px);margin:12px 0}
+.top p{color:rgba(255,255,255,.72);max-width:62ch;margin:auto}
+.grid{width:min(1240px,100% - 40px);margin:50px auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(540px,1fr));gap:26px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.c{background:var(--paper);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
+.c:hover{transform:translateY(-6px);box-shadow:0 40px 80px -45px rgba(11,34,51,.5)}
+.c.rec{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.stage{display:grid;grid-template-columns:1fr 1fr}
+.stage>div{display:grid;place-items:center;min-height:250px;padding:28px}
+.dark{background:radial-gradient(120% 100% at 20% 0%,#1d4a63,var(--navy))}.light{background:var(--ivory)}
+.mk{width:150px;height:150px;filter:drop-shadow(0 18px 26px rgba(11,34,51,.35));transition:transform .8s var(--ease)}
+.mk.em{width:190px;height:178px}
+.c:hover .mk{transform:scale(1.05)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 26px;border-top:1px solid var(--line);background:var(--navy)}
+.lock{display:flex;align-items:center;gap:14px;color:#fff}
+.lm{width:52px;height:52px;flex:none}
+.lock b{font-family:Fraunces,serif;font-weight:600;font-size:30px;letter-spacing:.04em;line-height:1;display:block}
+.lock em{display:block;width:100%;height:1px;margin:6px 0 5px;background:linear-gradient(90deg,var(--gold),transparent)}
+.lock small{display:block;font-size:9px;font-weight:800;letter-spacing:.26em;color:var(--gold)}
+.sizes{display:flex;align-items:flex-end;gap:16px}
+.sizes span{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sizes i{font-style:normal;font-size:10px;color:rgba(255,255,255,.5);font-weight:700}
+.info{padding:22px 26px 26px}
+.info h2{font-family:Fraunces,serif;font-weight:400;font-size:26px}
+.info h2 span{font-family:Manrope;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold-d);margin-right:10px}
+.tag{display:inline-block;margin:8px 0 10px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:5px 11px;border-radius:999px}
+.info p{color:var(--muted);font-size:14.5px;line-height:1.6}
+.ctx{width:min(1240px,100% - 40px);margin:0 auto 70px}
+.ctx h2{font-family:Fraunces,serif;font-weight:400;font-size:30px;margin-bottom:6px}
+.ctx>p{color:var(--muted);margin-bottom:22px}
+.mocks{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;align-items:center}
+@media(max-width:900px){.mocks{grid-template-columns:1fr}}
+.bcard{aspect-ratio:1.75;border-radius:16px;background:radial-gradient(120% 120% at 0% 0%,#1d4a63,var(--navy));color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 70px -35px rgba(11,34,51,.6);position:relative;overflow:hidden}
+.bcard::after{content:"";position:absolute;inset:10px;border:1px solid rgba(201,168,106,.45);border-radius:10px;pointer-events:none}
+.bcard .lock b{font-size:26px}.bcard .lm{width:46px;height:46px}
+.bcard .who b{font-family:Fraunces,serif;font-weight:400;font-size:19px;display:block}
+.bcard .who span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.bcard .who p{font-size:12px;color:rgba(255,255,255,.7);margin-top:8px}
+.app{display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--muted);font-size:13px;font-weight:700}
+.app div{width:120px;height:120px;border-radius:28px;background:linear-gradient(160deg,#11324a,#0b2233);display:grid;place-items:center;box-shadow:0 30px 50px -25px rgba(11,34,51,.6)}
+.app svg{width:84px;height:84px}
+.tab{background:#dfe3e6;border-radius:14px 14px 0 0;padding:10px 10px 0}
+.tab div{background:#fff;border-radius:10px 10px 0 0;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:13px;color:#333;width:max-content}
+.tab svg{width:16px;height:16px}
+.tabwrap{display:flex;flex-direction:column;gap:12px;color:var(--muted);font-size:13px;font-weight:700;align-items:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gN" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#2a5f82"/><stop offset=".55" stop-color="#11324a"/><stop offset="1" stop-color="#0b2233"/></linearGradient>
+<linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e2b8"/><stop offset=".35" stop-color="#d9bc80"/><stop offset=".65" stop-color="#b8924c"/><stop offset="1" stop-color="#e3c98f"/></linearGradient>
+<linearGradient id="gGv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e2b8"/><stop offset=".5" stop-color="#c9a86a"/><stop offset="1" stop-color="#9c7a3c"/></linearGradient>
+<linearGradient id="gT" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#16a79e"/><stop offset=".6" stop-color="#0a5f62"/><stop offset="1" stop-color="#0b2233"/></linearGradient>
+<linearGradient id="gShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<symbol id="royal" viewBox="0 0 120 120"><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113C34 102 17 82 17 55V16C32 16 47 13 60 7Z" fill="url(#gN)"/><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113Z" fill="#000" fill-opacity=".2"/><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113C34 102 17 82 17 55V16C32 16 47 13 60 7Z" fill="url(#gShine)"/><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113C34 102 17 82 17 55V16C32 16 47 13 60 7Z" fill="none" stroke="url(#gG)" stroke-width="3.2" stroke-linejoin="round"/><path d="M60 13.5C72 19 85 21.8 97.5 22V55C97.5 78.5 83 96.5 60 106.6C37 96.5 22.5 78.5 22.5 55V22C35 21.8 48 19 60 13.5Z" fill="none" stroke="url(#gG)" stroke-opacity=".75" stroke-width="1"/><path d="M52 35H68V49H82V65H68V79H52V65H38V49H52Z" fill="#fff" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 35H68V49H82V65H68V79H60Z" fill="#d8e2e8" stroke="#d8e2e8" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 48L69 57H60Z" fill="#2cc2b8"/><path d="M69 57L60 66V57Z" fill="#0f8a84"/><path d="M60 66L51 57H60Z" fill="#0a5f62"/><path d="M51 57L60 48V57Z" fill="#14a39b"/><path d="M60 48L69 57L60 66L51 57Z" fill="none" stroke="url(#gG)" stroke-width="1.3" stroke-linejoin="round"/></symbol><symbol id="gilded" viewBox="0 0 120 120"><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113C34 102 17 82 17 55V16C32 16 47 13 60 7Z" fill="url(#gN)"/><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113Z" fill="#000" fill-opacity=".2"/><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113C34 102 17 82 17 55V16C32 16 47 13 60 7Z" fill="none" stroke="url(#gG)" stroke-width="2.2" stroke-linejoin="round"/><path d="M60 13.5C72 19 85 21.8 97.5 22V55C97.5 78.5 83 96.5 60 106.6C37 96.5 22.5 78.5 22.5 55V22C35 21.8 48 19 60 13.5Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".9"/><path d="M52 35H68V49H82V65H68V79H52V65H38V49H52Z" fill="#e3c98f" stroke="#e3c98f" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 35H68V49H82V65H68V79H60Z" fill="#b8924c" stroke="#b8924c" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 49L68 57L60 65L52 57Z" fill="#0b2233"/><path d="M60 52L65 57L60 62L55 57Z" fill="#14a39b"/></symbol><symbol id="modern" viewBox="0 0 120 120"><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113C34 102 17 82 17 55V16C32 16 47 13 60 7Z" fill="url(#gT)"/><path d="M52 35H68V49H82V65H68V79H52V65H38V49H52Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M60 50.5L66.5 57L60 63.5L53.5 57Z" fill="#c9a86a"/></symbol><symbol id="emblem" viewBox="0 0 160 150"><path d="M56.4 124.4A63 63 0 0 1 26.6 32.6" fill="none" stroke="#b8924c" stroke-width="1.2"/><path d="M103.6 124.4A63 63 0 0 0 133.4 32.6" fill="none" stroke="#b8924c" stroke-width="1.2"/><ellipse cx="61.7" cy="122.9" rx="6.2" ry="2.5" transform="rotate(344.0 61.7 122.9)" fill="url(#gGv)"/><ellipse cx="98.3" cy="122.9" rx="6.2" ry="2.5" transform="rotate(-164.0 98.3 122.9)" fill="url(#gGv)"/><ellipse cx="59.1" cy="129.2" rx="6.2" ry="2.5" transform="rotate(420.0 59.1 129.2)" fill="url(#gGv)"/><ellipse cx="100.9" cy="129.2" rx="6.2" ry="2.5" transform="rotate(-240.0 100.9 129.2)" fill="url(#gGv)"/><ellipse cx="49.8" cy="117.6" rx="6.2" ry="2.5" transform="rotate(356.5 49.8 117.6)" fill="url(#gGv)"/><ellipse cx="110.2" cy="117.6" rx="6.2" ry="2.5" transform="rotate(-176.5 110.2 117.6)" fill="url(#gGv)"/><ellipse cx="46.0" cy="123.2" rx="6.2" ry="2.5" transform="rotate(432.5 46.0 123.2)" fill="url(#gGv)"/><ellipse cx="114.0" cy="123.2" rx="6.2" ry="2.5" transform="rotate(-252.5 114.0 123.2)" fill="url(#gGv)"/><ellipse cx="39.4" cy="109.8" rx="6.2" ry="2.5" transform="rotate(369.0 39.4 109.8)" fill="url(#gGv)"/><ellipse cx="120.6" cy="109.8" rx="6.2" ry="2.5" transform="rotate(-189.0 120.6 109.8)" fill="url(#gGv)"/><ellipse cx="34.4" cy="114.4" rx="6.2" ry="2.5" transform="rotate(445.0 34.4 114.4)" fill="url(#gGv)"/><ellipse cx="125.6" cy="114.4" rx="6.2" ry="2.5" transform="rotate(-265.0 125.6 114.4)" fill="url(#gGv)"/><ellipse cx="30.8" cy="100.0" rx="6.2" ry="2.5" transform="rotate(381.5 30.8 100.0)" fill="url(#gGv)"/><ellipse cx="129.2" cy="100.0" rx="6.2" ry="2.5" transform="rotate(-201.5 129.2 100.0)" fill="url(#gGv)"/><ellipse cx="25.0" cy="103.4" rx="6.2" ry="2.5" transform="rotate(457.5 25.0 103.4)" fill="url(#gGv)"/><ellipse cx="135.0" cy="103.4" rx="6.2" ry="2.5" transform="rotate(-277.5 135.0 103.4)" fill="url(#gGv)"/><ellipse cx="24.6" cy="88.5" rx="6.2" ry="2.5" transform="rotate(394.0 24.6 88.5)" fill="url(#gGv)"/><ellipse cx="135.4" cy="88.5" rx="6.2" ry="2.5" transform="rotate(-214.0 135.4 88.5)" fill="url(#gGv)"/><ellipse cx="18.2" cy="90.6" rx="6.2" ry="2.5" transform="rotate(470.0 18.2 90.6)" fill="url(#gGv)"/><ellipse cx="141.8" cy="90.6" rx="6.2" ry="2.5" transform="rotate(-290.0 141.8 90.6)" fill="url(#gGv)"/><ellipse cx="21.1" cy="76.0" rx="6.2" ry="2.5" transform="rotate(406.5 21.1 76.0)" fill="url(#gGv)"/><ellipse cx="138.9" cy="76.0" rx="6.2" ry="2.5" transform="rotate(-226.5 138.9 76.0)" fill="url(#gGv)"/><ellipse cx="14.3" cy="76.7" rx="6.2" ry="2.5" transform="rotate(482.5 14.3 76.7)" fill="url(#gGv)"/><ellipse cx="145.7" cy="76.7" rx="6.2" ry="2.5" transform="rotate(-302.5 145.7 76.7)" fill="url(#gGv)"/><ellipse cx="20.3" cy="63.0" rx="6.2" ry="2.5" transform="rotate(419.0 20.3 63.0)" fill="url(#gGv)"/><ellipse cx="139.7" cy="63.0" rx="6.2" ry="2.5" transform="rotate(-239.0 139.7 63.0)" fill="url(#gGv)"/><ellipse cx="13.6" cy="62.2" rx="6.2" ry="2.5" transform="rotate(495.0 13.6 62.2)" fill="url(#gGv)"/><ellipse cx="146.4" cy="62.2" rx="6.2" ry="2.5" transform="rotate(-315.0 146.4 62.2)" fill="url(#gGv)"/><ellipse cx="22.4" cy="50.2" rx="6.2" ry="2.5" transform="rotate(431.5 22.4 50.2)" fill="url(#gGv)"/><ellipse cx="137.6" cy="50.2" rx="6.2" ry="2.5" transform="rotate(-251.5 137.6 50.2)" fill="url(#gGv)"/><ellipse cx="16.0" cy="47.9" rx="6.2" ry="2.5" transform="rotate(507.5 16.0 47.9)" fill="url(#gGv)"/><ellipse cx="144.0" cy="47.9" rx="6.2" ry="2.5" transform="rotate(-327.5 144.0 47.9)" fill="url(#gGv)"/><ellipse cx="27.1" cy="38.1" rx="6.2" ry="2.5" transform="rotate(444.0 27.1 38.1)" fill="url(#gGv)"/><ellipse cx="132.9" cy="38.1" rx="6.2" ry="2.5" transform="rotate(-264.0 132.9 38.1)" fill="url(#gGv)"/><ellipse cx="21.4" cy="34.5" rx="6.2" ry="2.5" transform="rotate(520.0 21.4 34.5)" fill="url(#gGv)"/><ellipse cx="138.6" cy="34.5" rx="6.2" ry="2.5" transform="rotate(-340.0 138.6 34.5)" fill="url(#gGv)"/><g transform="translate(20 5)"><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113C34 102 17 82 17 55V16C32 16 47 13 60 7Z" fill="url(#gN)"/><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113Z" fill="#000" fill-opacity=".2"/><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113C34 102 17 82 17 55V16C32 16 47 13 60 7Z" fill="url(#gShine)"/><path d="M60 7C73 13 88 16 103 16V55C103 82 86 102 60 113C34 102 17 82 17 55V16C32 16 47 13 60 7Z" fill="none" stroke="url(#gG)" stroke-width="3.2" stroke-linejoin="round"/><path d="M60 13.5C72 19 85 21.8 97.5 22V55C97.5 78.5 83 96.5 60 106.6C37 96.5 22.5 78.5 22.5 55V22C35 21.8 48 19 60 13.5Z" fill="none" stroke="url(#gG)" stroke-opacity=".75" stroke-width="1"/><path d="M52 35H68V49H82V65H68V79H52V65H38V49H52Z" fill="#fff" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 35H68V49H82V65H68V79H60Z" fill="#d8e2e8" stroke="#d8e2e8" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 48L69 57H60Z" fill="#2cc2b8"/><path d="M69 57L60 66V57Z" fill="#0f8a84"/><path d="M60 66L51 57H60Z" fill="#0a5f62"/><path d="M51 57L60 48V57Z" fill="#14a39b"/><path d="M60 48L69 57L60 66L51 57Z" fill="none" stroke="url(#gG)" stroke-width="1.3" stroke-linejoin="round"/></g><path d="M34 126L44 132L34 140H52V126Z" fill="#9c7a3c"/><path d="M126 126L116 132L126 140H108V126Z" fill="#9c7a3c"/><path d="M46 122H114V136H46Z" fill="url(#gG)"/><text x="80" y="132.6" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="7.6" font-weight="800" letter-spacing="2.6" fill="#0b2233">EST · 1986</text></symbol></defs></svg>
+<header class="top"><svg role="img" aria-label="Heritage Emblem"><use href="#emblem"/></svg>
+<small>Managed Healthcare Systems</small><h1>The Gold Crest, refined</h1>
+<p>A family of four marks built on one redrawn shield: a primary crest, a gold alternative, a simple version for small sizes, and a ceremonial emblem for print.</p></header>
+<main class="grid"><article class="c">
+  <div class="stage"><div class="dark"><svg class="mk" role="img" aria-label="Royal Crest on navy"><use href="#royal"/></svg></div>
+  <div class="light"><svg class="mk" role="img" aria-label="Royal Crest on ivory"><use href="#royal"/></svg></div></div>
+  <div class="row"><div class="lock"><svg class="lm" aria-hidden="true"><use href="#royal"/></svg><div><b>MHS</b><em></em><small>MANAGED HEALTHCARE SYSTEMS</small></div></div><div class="sizes"><span><svg width="64" height="64"><use href="#royal"/></svg><i>64</i></span><span><svg width="32" height="32"><use href="#royal"/></svg><i>32</i></span><span><svg width="16" height="16"><use href="#royal"/></svg><i>16</i></span></div></div>
+  <div class="info"><h2><span>01</span>Royal Crest</h2><span class="tag">Tab icon, inside the emblem</span><p>A faceted navy shield with a gilded double border, so it reads as lit from the left. The white cross is bevelled, and a cut teal gem with a gold setting sits at its centre.</p></div>
+</article><article class="c">
+  <div class="stage"><div class="dark"><svg class="mk" role="img" aria-label="Gilded Crest on navy"><use href="#gilded"/></svg></div>
+  <div class="light"><svg class="mk" role="img" aria-label="Gilded Crest on ivory"><use href="#gilded"/></svg></div></div>
+  <div class="row"><div class="lock"><svg class="lm" aria-hidden="true"><use href="#gilded"/></svg><div><b>MHS</b><em></em><small>MANAGED HEALTHCARE SYSTEMS</small></div></div><div class="sizes"><span><svg width="64" height="64"><use href="#gilded"/></svg><i>64</i></span><span><svg width="32" height="32"><use href="#gilded"/></svg><i>32</i></span><span><svg width="16" height="16"><use href="#gilded"/></svg><i>16</i></span></div></div>
+  <div class="info"><h2><span>02</span>Gilded Crest</h2><span class="tag">Alternative primary</span><p>The same shield with a gold cross. Richer and more ceremonial, closest to a heraldic coat of arms.</p></div>
+</article><article class="c">
+  <div class="stage"><div class="dark"><svg class="mk" role="img" aria-label="Modern Crest on navy"><use href="#modern"/></svg></div>
+  <div class="light"><svg class="mk" role="img" aria-label="Modern Crest on ivory"><use href="#modern"/></svg></div></div>
+  <div class="row"><div class="lock"><svg class="lm" aria-hidden="true"><use href="#modern"/></svg><div><b>MHS</b><em></em><small>MANAGED HEALTHCARE SYSTEMS</small></div></div><div class="sizes"><span><svg width="64" height="64"><use href="#modern"/></svg><i>64</i></span><span><svg width="32" height="32"><use href="#modern"/></svg><i>32</i></span><span><svg width="16" height="16"><use href="#modern"/></svg><i>16</i></span></div></div>
+  <div class="info"><h2><span>03</span>Modern Crest</h2><span class="tag">Small sizes: favicon and app icon</span><p>One teal-to-navy shape, a clean white cross and a gold point. No fine lines, so it stays crisp at 16 pixels.</p></div>
+</article><article class="c rec">
+  <div class="stage"><div class="dark"><svg class="mk em" role="img" aria-label="Heritage Emblem on navy"><use href="#emblem"/></svg></div>
+  <div class="light"><svg class="mk em" role="img" aria-label="Heritage Emblem on ivory"><use href="#emblem"/></svg></div></div>
+  <div class="row"><div class="lock"><svg class="lm" aria-hidden="true"><use href="#emblem"/></svg><div><b>MHS</b><em></em><small>MANAGED HEALTHCARE SYSTEMS</small></div></div></div>
+  <div class="info"><h2><span>04</span>Heritage Emblem</h2><span class="tag">Chosen · the MHS logo</span><p>The Royal Crest framed by gold laurel with an EST · 1986 ribbon. Now the MHS logo; at tiny sizes such as the browser tab, the crest at its centre is used on its own.</p></div>
+</article></main>
+<section class="ctx"><h2>In use</h2><p>The recommended system: Royal Crest as the main logo, Modern Crest where it must be tiny.</p>
+<div class="mocks">
+ <div class="bcard"><div class="lock"><svg class="lm" aria-hidden="true"><use href="#royal"/></svg><div><b>MHS</b><em></em><small>MANAGED HEALTHCARE SYSTEMS</small></div></div>
+ <div class="who"><span>Chairperson</span><b>Dr Thuthula Balfour</b><p>011 472 8064 · 173 Frederick Drive, Northcliff</p></div></div>
+ <div class="app"><div><svg aria-hidden="true"><use href="#modern"/></svg></div>App icon</div>
+ <div class="tabwrap"><div class="tab"><div><svg aria-hidden="true"><use href="#modern"/></svg>MHS | Managed Healthcare…</div></div>Browser tab</div>
+</div></section>
+</body></html>
